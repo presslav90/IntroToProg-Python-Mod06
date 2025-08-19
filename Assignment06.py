@@ -75,6 +75,7 @@ class FileProcessor:
             file = open(file_name, "w")
             json.dump(student_data, file)
             file.close()
+            IO.output_student_courses(student_data)
         except TypeError as e:
             IO.output_error_message("Please check that the data is a valid JSON format", e)
         except Exception as e:
@@ -170,7 +171,7 @@ class IO:
         try:
             student_first_name = input("Enter the student's first name: ")
             if not student_first_name.isalpha():
-                raise ValueError("The last name should not contain numbers.")
+                raise ValueError("The first name should not contain numbers.")
             student_last_name = input("Enter the student's last name: ")
             if not student_last_name.isalpha():
                 raise ValueError("The last name should not contain numbers.")
